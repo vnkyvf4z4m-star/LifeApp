@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f0e8">
+<title>LifeApp 🤎</title>
+<style>
+:root{
+--cream:#F7F4ED;--beige:#EAE3D7;--sand:#D8CCBC;
+--taupe:#A89582;--mocha:#756252;--brown:#55483E;
+--rose:#C9A6A0;--white:#FFFDF9;--green:#DCE2D5;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--brown);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(135deg,#EAE3D7,#F7F1E9);padding:30px 20px 22px;text-align:center;border-bottom:1px solid var(--beige)}
+header h1{margin:0;font-family:Georgia,serif;font-size:36px;font-weight:500;letter-spacing:2px;color:var(--mocha)}
+header p{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--taupe);margin:10px 0}
+#today{font-size:12px;color:var(--mocha)}
+nav{display:flex;overflow-x:auto;background:var(--white);padding:12px 9px;gap:7px;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--beige)}
+nav button{border:0;border-radius:25px;padding:10px 14px;background:var(--cream);color:var(--mocha);white-space:nowrap;font-size:13px}
+nav button.active{background:var(--mocha);color:white}
+main{padding:18px;max-width:700px;margin:auto}
+section{display:none}
+section.active{display:block}
+h2{font-family:Georgia,serif;font-size:25px;font-weight:500;color:var(--mocha);margin:20px 0}
+h3{font-family:Georgia,serif;font-size:18px;font-weight:500;color:var(--mocha)}
+.card{background:var(--white);border:1px solid var(--beige);border-radius:18px;padding:19px;margin:14px 0;box-shadow:0 3px 12px #7562520b}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid .card{margin:0}
+.small{font-size:12px;color:var(--taupe)}
+.big{font-family:Georgia,serif;font-size:32px;color:var(--mocha);margin:8px 0}
+input,textarea,select{width:100%;padding:13px;border:1px solid var(--beige);border-radius:10px;margin:7px 0 13px;font:inherit;font-size:14px;background:#FAF8F3;color:var(--brown)}
+textarea{min-height:85px;resize:vertical}
+label{font-size:13px;color:var(--mocha)}
+button.action{background:var(--mocha);color:white;border:0;padding:12px 18px;border-radius:25px;font-size:13px;margin:5px 3px 5px 0}
+button.remove{background:var(--beige);color:var(--mocha);border:0;padding:8px 12px;border-radius:20px}
+.item{padding:12px 0;border-bottom:1px solid #EEE8DF;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px}
+.item:last-child{border:0}
+.item label{display:flex;align-items:center;gap:8px}
+.item input{width:auto;margin:0}
+.hero{background:linear-gradient(135deg,#E9E1D5,#F4EAE3);border-radius:18px;padding:22px;margin-bottom:15px}
+.hero h3{margin-top:0}
+.hero p{font-size:13px;line-height:1.7}
+.quote{font-family:Georgia,serif;font-style:italic;font-size:18px;color:var(--mocha);line-height:1.6}
+footer{text-align:center;color:var(--taupe);font-size:12px;padding:30px}
+</style>
+</head>
+<body>
+<header>
+<h1>LifeApp 🤎</h1>
+<p>Your life, beautifully organised ✨</p>
+<div id="today"></div>
+</header>
+<nav>
+<button class="active" data-tab="home">🏡 Home</button>
+<button data-tab="food">🥗 Food diary</button>
+<button data-tab="shopping">🛒 Shopping</button>
+<button data-tab="calendar">📅 Calendar</button>
+<button data-tab="wellbeing">🌸 Wellbeing</button>
+<button data-tab="horoscope">⭐ Leo season</button>
+</nav>
+<main>
+<section id="home" class="active">
+<div class="hero">
+<h3>☕ A little space for you.</h3>
+<p>Make time for yourself. Organise your days, nurture your wellbeing and enjoy the little things. 🤍</p>
+</div>
+<h2>🌷 Your daily overview</h2>
+<div class="grid">
+<div class="card">
+<div class="small">💧 Water today</div>
+<div class="big" id="waterCount">0</div>
+<button class="action" onclick="addWater()">+ 💧 Glass</button>
+</div>
+<div class="card">
+<div class="small">🌱 Habits completed</div>
+<div class="big" id="habitCount">0</div>
+<span class="small">Little steps add up 🤍</span>
+</div>
+</div>
+<div class="card">
+<h3>✨ Today's intention</h3>
+<textarea id="intention" placeholder="What would make today feel good?"></textarea>
+<button class="action" onclick="saveText('intention')">🤍 Save intention</button>
+</div>
+<div class="card">
+<h3>🌿 Your daily habits</h3>
+<div id="habitList"></div>
+<input id="newHabit" placeholder="Add a new habit...">
+<button class="action" onclick="addHabit()">+ Add habit</button>
+</div>
+<div class="card">
+<p class="quote">"You are allowed to grow at your own pace." 🌸</p>
+</div>
+</section>
+
+<section id="food">
+<h2>🥗 Food diary</h2>
+<div class="card">
+<h3>🍓 What have you eaten?</h3>
+<label>Meal</label>
+<select id="mealType"><option>🌞 Breakfast</option><option>🥪 Lunch</option><option>🍝 Dinner</option><option>🍪 Snack</option></select>
+<label>Food</label>
+<input id="mealName" placeholder="e.g. Eggs on toast">
+<button class="action" onclick="addMeal()">+ Add to diary</button>
+<div id="mealList"></div>
+</div>
+<div class="card">
+<h3>📆 Weekly meal planner</h3>
+<label>Day</label>
+<select id="mealDay"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select>
+<label>Meal</label>
+<select id="planType"><option>🌞 Breakfast</option><option>🥪 Lunch</option><option>🍝 Dinner</option><option>🍪 Snack</option></select>
+<input id="planName" placeholder="Plan your meal...">
+<button class="action" onclick="addPlan()">✨ Add to planner</button>
+<div id="planList"></div>
+</div>
+</section>
+
+<section id="shopping">
+<h2>🛒 Shopping list</h2>
+<div class="card">
+<h3>🧺 Your weekly essentials</h3>
+<input id="shoppingInput" placeholder="What do you need?">
+<select id="shoppingCategory"><option>🥑 Food</option><option>🏡 Household</option><option>🧴 Beauty</option><option>✨ Other</option></select>
+<button class="action" onclick="addShopping()">+ Add item</button>
+<div id="shoppingList"></div>
+</div>
+</section>
+
+<section id="calendar">
+<h2>📅 Your calendar</h2>
+<div class="card">
+<h3>🗓️ Make a plan</h3>
+<label>Event</label>
+<input id="eventName" placeholder="e.g. Coffee with a friend ☕">
+<label>Date</label>
+<input id="eventDate" type="date">
+<label>Time</label>
+<input id="eventTime" type="time">
+<label>🔔 Reminder preference</label>
+<select id="eventReminder"><option>At event time</option><option>15 minutes before</option><option>1 hour before</option><option>1 day before</option></select>
+<button class="action" onclick="addEvent()">🤍 Save event</button>
+<div id="eventList"></div>
+<p class="small">📲 Export your events to add them to Apple Calendar.</p>
+<button class="action" onclick="exportCalendar()">📅 Export calendar</button>
+</div>
+</section>
+
+<section id="wellbeing">
+<h2>🌸 Your wellbeing</h2>
+<div class="card">
+<h3>💗 How are you feeling?</h3>
+<select id="mood"><option>😊 Happy</option><option>😌 Calm</option><option>🥰 Grateful</option><option>😐 Okay</option><option>😔 Low</option><option>😰 Anxious</option><option>😴 Tired</option></select>
+<label>🌙 Hours of sleep</label>
+<input id="sleep" type="number" placeholder="e.g. 8">
+<label>🤍 Three things I'm grateful for</label>
+<textarea id="gratitude" placeholder="Little things count..."></textarea>
+<label>📖 My journal</label>
+<textarea id="journal" placeholder="Write freely. This space is yours."></textarea>
+<button class="action" onclick="saveWellbeing()">🌷 Save reflection</button>
+</div>
+<div class="card">
+<h3>💧 Water tracker</h3>
+<div class="big" id="waterText">0</div>
+<p class="small">Glasses of water today</p>
+<button class="action" onclick="addWater()">+ 💧 Add a glass</button>
+<button class="remove" onclick="resetWater()">Reset</button>
+</div>
+</section>
+
+<section id="horoscope">
+<h2>⭐ Your Leo corner</h2>
+<div class="hero">
+<div class="big">♌</div>
+<h3>✨ Leo energy</h3>
+<p>Warm-hearted, creative, courageous and full of possibility. 🤎</p>
+</div>
+<div class="card">
+<h3>🔮 Your daily inspiration</h3>
+<p>Give yourself permission to take up space. You don't need to have everything figured out. Trust your own timing and enjoy the journey.</p>
+<h3>🤍 Your affirmation</h3>
+<p class="quote">"I am worthy of happiness, love and beautiful things."</p>
+<h3>🌸 Your little challenge</h3>
+<p>Do one thing today purely because it makes you happy.</p>
+</div>
+</section>
+<footer>Made with love 🤎 · LifeApp ✨</footer>
+</main>
+<script>
+const defaults={habits:["💧 Drink water","🏃 Move my body","🤍 Take time for myself","📖 Read something","🌳 Get outside"],water:0,waterDate:"",meals:[],plans:[],shopping:[],events:[],done:[],intention:""};
+let data;
+try{data={...defaults,...JSON.parse(localStorage.getItem("lifeapp")||"{}")}}catch(e){data={...defaults}}
+function save(){localStorage.setItem("lifeapp",JSON.stringify(data))}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.getElementById("today").textContent=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,main section").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.tab).classList.add("active")});
+function renderHabits(){habitList.innerHTML=data.habits.map((h,i)=>`<div class="item"><label><input type="checkbox" ${data.done.includes(i)?"checked":""} onchange="toggleHabit(${i},this.checked)">${esc(h)}</label><button class="remove" onclick="deleteHabit(${i})">×</button></div>`).join("");habitCount.textContent=data.done.length}
+function toggleHabit(i,v){data.done=v?[...data.done,i]:data.done.filter(x=>x!==i);save();renderHabits()}
+function addHabit(){let v=newHabit.value.trim();if(v){data.habits.push(v);newHabit.value="";save();renderHabits()}}
+function deleteHabit(i){data.habits.splice(i,1);data.done=data.done.filter(x=>x!==i).map(x=>x>i?x-1:x);save();renderHabits()}
+function renderWater(){if(data.waterDate!==new Date().toDateString()){data.water=0;data.waterDate=new Date().toDateString();save()}waterCount.textContent=data.water;waterText.textContent=data.water}
+function addWater(){data.water++;data.waterDate=new Date().toDateString();save();renderWater()}
+function resetWater(){data.water=0;save();renderWater()}
+function addMeal(){if(!mealName.value.trim())return;data.meals.push({type:mealType.value,name:mealName.value});mealName.value="";save();renderMeals()}
+function renderMeals(){mealList.innerHTML=data.meals.map((m,i)=>`<div class="item"><span><b>${esc(m.type)}</b> · ${esc(m.name)}</span><button class="remove" onclick="deleteMeal(${i})">×</button></div>`).join("")}
+function deleteMeal(i){data.meals.splice(i,1);save();renderMeals()}
+function addPlan(){if(!planName.value.trim())return;data.plans.push({day:mealDay.value,type:planType.value,name:planName.value});planName.value="";save();renderPlans()}
+function renderPlans(){planList.innerHTML=data.plans.map((p,i)=>`<div class="item"><span><b>${esc(p.day)} · ${esc(p.type)}</b><br>${esc(p.name)}</span><button class="remove" onclick="deletePlan(${i})">×</button></div>`).join("")}
+function deletePlan(i){data.plans.splice(i,1);save();renderPlans()}
+function addShopping(){if(!shoppingInput.value.trim())return;data.shopping.push({name:shoppingInput.value,cat:shoppingCategory.value,checked:false});shoppingInput.value="";save();renderShopping()}
+function renderShopping(){shoppingList.innerHTML=data.shopping.map((s,i)=>`<div class="item"><label><input type="checkbox" ${s.checked?"checked":""} onchange="checkShopping(${i},this.checked)">${esc(s.name)} <span class="small">(${esc(s.cat)})</span></label><button class="remove" onclick="deleteShopping(${i})">×</button></div>`).join("")}
+function checkShopping(i,v){data.shopping[i].checked=v;save()}
+function deleteShopping(i){data.shopping.splice(i,1);save();renderShopping()}
+function addEvent(){if(!eventName.value||!eventDate.value)return;data.events.push({name:eventName.value,date:eventDate.value,time:eventTime.value,reminder:eventReminder.value});eventName.value="";save();renderEvents()}
+function renderEvents(){data.events.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));eventList.innerHTML=data.events.map((e,i)=>`<div class="item"><span><b>📌 ${esc(e.name)}</b><br>${esc(e.date)} ${esc(e.time)}<br><span class="small">🔔 ${esc(e.reminder)}</span></span><button class="remove" onclick="deleteEvent(${i})">×</button></div>`).join("")}
+function deleteEvent(i){data.events.splice(i,1);save();renderEvents()}
+function exportCalendar(){let lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//LifeApp//EN"];data.events.forEach((e,i)=>{let dt=e.date.replaceAll("-","")+"T"+(e.time?e.time.replace(":","")+"00":"090000");lines.push("BEGIN:VEVENT","UID:"+Date.now()+i+"@lifeapp","DTSTART:"+dt,"SUMMARY:"+e.name.replace(/[,;\\]/g,""),"END:VEVENT")});lines.push("END:VCALENDAR");let blob=new Blob([lines.join("\r\n")],{type:"text/calendar"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="LifeApp-calendar.ics";a.click();URL.revokeObjectURL(a.href)}
+function saveText(id){data[id]=document.getElementById(id).value;save();alert("Saved 🤎")}
+function saveWellbeing(){data.reflection={mood:mood.value,sleep:sleep.value,gratitude:gratitude.value,journal:journal.value,date:new Date().toDateString()};save();alert("Your reflection has been saved 🤎")}
+intention.value=data.intention||"";
+renderHabits();renderWater();renderMeals();renderPlans();renderShopping();renderEvents();
+</script>
+</body>
+</html>
