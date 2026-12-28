@@ -79,6 +79,10 @@ section#calendar{--page:#F4F9FF;--accent:#D5E5F7;--ink:#6381A3}
 section#wellbeing{--page:#FFF6F8;--accent:#F3D6E1;--ink:#A66F86}
 section#horoscope{--page:#F8F6FF;--accent:#DDD8F4;--ink:#7770A0}
 section#health{--page:#F2FBFA;--accent:#CFEAE5;--ink:#5F8982}
+section#finance{--page:#FFFCF1;--accent:#F1E7B9;--ink:#91804C}
+nav button[data-tab="finance"].active{background:#F1E7B9;color:#91804C}
+.pill-dot{cursor:pointer;touch-action:manipulation;position:relative;z-index:1;min-width:0;min-height:38px;-webkit-appearance:none;appearance:none}
+.pill-dot:disabled{opacity:1}
 nav button[data-tab="home"].active{background:#F2D6E1;color:#986B80}
 nav button[data-tab="journal"].active{background:#E3D8F5;color:#786895}
 nav button[data-tab="goals"].active{background:#D5EBDD;color:#63856F}
@@ -97,6 +101,7 @@ nav button[data-tab="health"].active{background:#CFEAE5;color:#5F8982}
 <button class="active" data-tab="home">🏡 Home</button>
 <button data-tab="journal">📖 Journal</button>
 <button data-tab="goals">🎯 Goals</button>
+<button data-tab="finance">💷 Finance</button>
 <button data-tab="food">🥗 Food</button>
 <button data-tab="shopping">🛒 Shopping</button>
 <button data-tab="calendar">📅 Calendar</button>
@@ -150,6 +155,16 @@ nav button[data-tab="health"].active{background:#CFEAE5;color:#5F8982}
 <div class="card"><h3>👟 Walk 6,000 steps a day</h3><p class="small">Add your daily step count and see how many days you reach your 6,000-step goal.</p><div id="stepsWeek"></div><p class="small" id="stepsProgress"></p></div>
 </section>
 
+
+<section id="finance">
+<h2>💷 My finances</h2>
+<div class="hero"><h3>A clearer picture of your money 🤍</h3><p>Keep track of what comes in, what goes out and the little savings goals you’re working towards.</p></div>
+<div class="card"><h3>🗓️ Monthly overview</h3><label>Choose month</label><input type="month" id="financeMonth" onchange="renderFinance()"><div class="grid"><div class="card"><div class="small">Income</div><div class="big" id="financeIncomeTotal">£0.00</div></div><div class="card"><div class="small">Expenses</div><div class="big" id="financeExpenseTotal">£0.00</div></div></div><div class="card"><div class="small">Money left</div><div class="big" id="financeBalance">£0.00</div><p class="small">Income minus the expenses you’ve logged for this month.</p></div></div>
+<div class="card"><h3>💗 Add income</h3><label>Description</label><input id="incomeName" placeholder="e.g. Monthly salary"><label>Amount (£)</label><input id="incomeAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 2500"><label>Date</label><input id="incomeDate" type="date"><button class="action" onclick="addFinanceEntry('income')">+ Save income</button><div id="incomeList"></div></div>
+<div class="card"><h3>🧾 Add an expense</h3><label>Description</label><input id="expenseName" placeholder="e.g. Mortgage, food shop, petrol"><label>Category</label><select id="expenseCategory"><option>🏡 Home & bills</option><option>🛒 Food shopping</option><option>🚗 Travel</option><option>💗 Personal</option><option>🐾 Bella</option><option>✨ Other</option></select><label>Amount (£)</label><input id="expenseAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 45"><label>Date</label><input id="expenseDate" type="date"><button class="action" onclick="addFinanceEntry('expense')">+ Save expense</button><div id="expenseList"></div></div>
+<div class="card"><h3>🐷 Savings goals</h3><label>What are you saving for?</label><input id="savingName" placeholder="e.g. House deposit, holiday"><label>Target (£)</label><input id="savingTarget" type="number" min="0" step="0.01" placeholder="e.g. 5000"><label>Already saved (£)</label><input id="savingCurrent" type="number" min="0" step="0.01" placeholder="e.g. 750"><button class="action" onclick="addSavingsGoal()">+ Add savings goal</button><div id="savingsList"></div></div>
+</section>
+
 <section id="food">
 <h2>🥗 Food diary</h2>
 <div class="card"><h3>🍓 What have you eaten?</h3><label>Meal</label><select id="mealType"><option>🌞 Breakfast</option><option>🥪 Lunch</option><option>🍝 Dinner</option><option>🍪 Snack</option></select><label>Food</label><input id="mealName" placeholder="e.g. Eggs on toast"><button class="action" onclick="addMeal()">+ Add to diary</button><div id="mealList"></div></div>
@@ -193,10 +208,10 @@ nav button[data-tab="health"].active{background:#CFEAE5;color:#5F8982}
 </main>
 
 <script>
-const defaults={weeklyGoals:{},weights:[],pillStart:"2026-12-28",pillTaken:{},habits:["💧 Drink water","🏃 Move my body","🤍 Take time for myself","📖 Read something","🌳 Get outside"],water:0,waterDate:"",meals:[],plans:[],shopping:[],events:[],done:[],intention:"",days:{}};
+const defaults={weeklyGoals:{},weights:[],financeEntries:[],savingsGoals:[],pillStart:"2026-12-28",pillTaken:{},habits:["💧 Drink water","🏃 Move my body","🤍 Take time for myself","📖 Read something","🌳 Get outside"],water:0,waterDate:"",meals:[],plans:[],shopping:[],events:[],done:[],intention:"",days:{}};
 let data;
 try{data={...defaults,...JSON.parse(localStorage.getItem("lifeapp")||"{}")}}catch(e){data={...defaults}}
-data.days=data.days||{};data.pillTaken=data.pillTaken||{};data.pillStart=data.pillStart||"2026-12-28";
+data.days=data.days||{};data.financeEntries=data.financeEntries||[];data.savingsGoals=data.savingsGoals||[];data.pillTaken=data.pillTaken||{};data.pillStart=data.pillStart||"2026-12-28";
 data.pantryItems=data.pantryItems||[];data.weeklyGoals=data.weeklyGoals||{};data.weights=data.weights||[];
 const pantryGroups={
   "🥛 Fridge & dairy":["Lactose-free milk","Cheese","Butter","Yoghurt","Cream","Eggs"],
@@ -215,7 +230,7 @@ function dayRecord(k){if(!data.days[k])data.days[k]={water:0,tea:0,steps:0,done:
 function save(){try{localStorage.setItem("lifeapp",JSON.stringify(data))}catch(e){alert("Your browser storage is nearly full. Please export a backup and remove a few large photos.")}}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function prettyDate(k){return new Date(k+"T12:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
-function goTab(id){document.querySelectorAll("nav button,main section").forEach(x=>x.classList.remove("active"));document.querySelector('nav button[data-tab="'+id+'"]').classList.add("active");document.getElementById(id).classList.add("active");if(id==="journal")renderJournal();if(id==="goals")renderGoals();if(id==="health")renderWeights()}
+function goTab(id){document.querySelectorAll("nav button,main section").forEach(x=>x.classList.remove("active"));document.querySelector('nav button[data-tab="'+id+'"]').classList.add("active");document.getElementById(id).classList.add("active");if(id==="journal")renderJournal();if(id==="goals")renderGoals();if(id==="health"){renderWeights();renderPillTracker()}if(id==="finance")renderFinance()}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>goTab(b.dataset.tab));
 function renderGreeting(){const h=new Date().getHours();document.getElementById("greeting").textContent=(h<12?"Good morning":h<17?"Good afternoon":"Good evening")+", Imy 🤎";}
 renderGreeting();
@@ -304,17 +319,26 @@ const quotes=[
 function dayIndex(arr){let d=new Date(todayKey+"T12:00:00");let start=new Date(d.getFullYear(),0,0);return Math.floor((d-start)/86400000)%arr.length}
 function renderInspiration(){let t=talks[dayIndex(talks)],q=quotes[dayIndex(quotes)];document.getElementById("tedTitle").textContent=t[0];document.getElementById("tedDescription").textContent=t[1];document.getElementById("tedLink").href=t[2];document.getElementById("dailyQuote").textContent=q[0];document.getElementById("quoteAuthor").textContent="— "+q[1]}
 
+function money(value){return new Intl.NumberFormat("en-GB",{style:"currency",currency:"GBP"}).format(Number(value)||0)}
+function financeMonth(){return document.getElementById("financeMonth")?.value||todayKey.slice(0,7)}
+function addFinanceEntry(type){const prefix=type==="income"?"income":"expense",name=document.getElementById(prefix+"Name").value.trim(),amount=Number(document.getElementById(prefix+"Amount").value),date=document.getElementById(prefix+"Date").value||todayKey;if(!name||!Number.isFinite(amount)||amount<=0){alert("Please add a description and an amount greater than £0.");return}data.financeEntries.push({id:Date.now()+Math.random(),type,name,amount,date,category:type==="expense"?document.getElementById("expenseCategory").value:"Income"});document.getElementById(prefix+"Name").value="";document.getElementById(prefix+"Amount").value="";save();renderFinance()}
+function deleteFinanceEntry(id){data.financeEntries=data.financeEntries.filter(x=>String(x.id)!==String(id));save();renderFinance()}
+function addSavingsGoal(){const name=document.getElementById("savingName").value.trim(),target=Number(document.getElementById("savingTarget").value),current=Number(document.getElementById("savingCurrent").value)||0;if(!name||!Number.isFinite(target)||target<=0){alert("Please add a savings goal and a target greater than £0.");return}data.savingsGoals.push({id:Date.now()+Math.random(),name,target,current});document.getElementById("savingName").value="";document.getElementById("savingTarget").value="";document.getElementById("savingCurrent").value="";save();renderFinance()}
+function updateSavings(id,value){const goal=data.savingsGoals.find(x=>String(x.id)===String(id));if(!goal)return;goal.current=Math.max(0,Number(value)||0);save();renderFinance()}
+function deleteSavingsGoal(id){data.savingsGoals=data.savingsGoals.filter(x=>String(x.id)!==String(id));save();renderFinance()}
+function renderFinance(){const month=financeMonth();const entries=data.financeEntries.filter(x=>(x.date||"").slice(0,7)===month);const income=entries.filter(x=>x.type==="income").reduce((a,x)=>a+Number(x.amount||0),0),expenses=entries.filter(x=>x.type==="expense").reduce((a,x)=>a+Number(x.amount||0),0);document.getElementById("financeIncomeTotal").textContent=money(income);document.getElementById("financeExpenseTotal").textContent=money(expenses);document.getElementById("financeBalance").textContent=money(income-expenses);const list=(type,id)=>{const el=document.getElementById(id),items=entries.filter(x=>x.type===type).sort((a,b)=>b.date.localeCompare(a.date));el.innerHTML=items.length?items.map(x=>`<div class="item"><span><b>${esc(x.name)}</b><br><span class="small">${prettyDate(x.date)}${type==="expense"?" · "+esc(x.category):""}</span></span><span>${money(x.amount)} <button class="remove" onclick="deleteFinanceEntry('${x.id}')">×</button></span></div>`).join(""):`<p class="small">No ${type} logged for this month yet.</p>`};list("income","incomeList");list("expense","expenseList");document.getElementById("savingsList").innerHTML=data.savingsGoals.length?data.savingsGoals.map(g=>{const pct=Math.min(100,Math.round((Number(g.current||0)/Number(g.target||1))*100));return `<div class="item" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(g.name)}</b><button class="remove" onclick="deleteSavingsGoal('${g.id}')">×</button></div><div class="small">${money(g.current)} saved of ${money(g.target)} · ${pct}%</div><div style="height:8px;background:#F0EDF0;border-radius:9px;overflow:hidden;margin:8px 0"><div style="height:100%;width:${pct}%;background:#F1E7B9;border-radius:9px"></div></div><label>Update amount saved (£)</label><input type="number" min="0" step="0.01" value="${Number(g.current||0)}" onchange="updateSavings('${g.id}',this.value)"></div>`}).join(""):`<p class="small">Your savings goals will appear here.</p>`}
+
 function pillDate(day){const d=new Date(data.pillStart+"T12:00:00");d.setDate(d.getDate()+day);return d}
 function pillKey(day){return keyFor(pillDate(day))}
 function togglePill(day){const k=pillKey(day);data.pillTaken[k]=!data.pillTaken[k];save();renderPillTracker()}
-function renderPillTracker(){const start=new Date(data.pillStart+"T12:00:00"),today=new Date(todayKey+"T12:00:00"),elapsed=Math.floor((today-start)/86400000);const cycleDay=((elapsed%28)+28)%28;const taking=cycleDay<21;const status=document.getElementById("pillCycleStatus");if(!status)return;status.textContent=taking?`Taking phase · Day ${cycleDay+1} of 21`:`Break · Day ${cycleDay-20} of 7`;document.getElementById("pillDots").innerHTML=Array.from({length:21},(_,i)=>{const k=pillKey(Math.floor(elapsed/28)*28+i);const checked=!!data.pillTaken[k];const pastOrToday=new Date(k+"T12:00:00")<=today;return `<button class="pill-dot ${checked?"taken":""}" ${pastOrToday?"":"disabled"} onclick="togglePill(${Math.floor(elapsed/28)*28+i})" aria-label="Day ${i+1} ${checked?"taken":"not marked"}">${checked?"✓":i+1}</button>`}).join("");const next=pillDate(Math.floor(elapsed/28)*28+(taking?21:28));document.getElementById("pillNextDate").textContent=taking?`Your 7-day break begins ${next.toLocaleDateString("en-GB",{day:"numeric",month:"long"})}.`:`Your next 21-day course begins ${next.toLocaleDateString("en-GB",{day:"numeric",month:"long"})}.`;}
+function renderPillTracker(){const start=new Date(data.pillStart+"T12:00:00"),today=new Date(todayKey+"T12:00:00"),elapsed=Math.max(0,Math.floor((today-start)/86400000));const cycleNumber=Math.floor(elapsed/28),cycleDay=elapsed%28,taking=cycleDay<21;const status=document.getElementById("pillCycleStatus");if(!status)return;status.textContent=taking?`Taking phase · Day ${cycleDay+1} of 21`:`Break · Day ${cycleDay-20} of 7`;document.getElementById("pillDots").innerHTML=Array.from({length:21},(_,i)=>{const day=cycleNumber*28+i,k=pillKey(day),checked=!!data.pillTaken[k];return `<button type="button" class="pill-dot ${checked?"taken":""}" onclick="togglePill(${day})" aria-pressed="${checked}" aria-label="Day ${i+1} ${checked?"taken":"not marked"}">${checked?"✓":i+1}</button>`}).join("");const next=pillDate(cycleNumber*28+(taking?21:28));document.getElementById("pillNextDate").textContent=taking?`Your 7-day break begins ${next.toLocaleDateString("en-GB",{day:"numeric",month:"long"})}. Tap a circle to tick or untick a day.`:`Your next 21-day course begins ${next.toLocaleDateString("en-GB",{day:"numeric",month:"long"})}. Tap a circle to tick or untick a day.`;}
 async function loadBordonWeather(){const summary=document.getElementById("weatherSummary"),rain=document.getElementById("rainChance"),advice=document.getElementById("weatherAdvice");try{const url="https://api.open-meteo.com/v1/forecast?latitude=51.11&longitude=-0.86&daily=precipitation_probability_max,temperature_2m_min&forecast_days=1&timezone=Europe%2FLondon";const res=await fetch(url);if(!res.ok)throw new Error("Weather unavailable");const w=await res.json();const chance=w.daily.precipitation_probability_max?.[0],min=w.daily.temperature_2m_min?.[0];if(chance==null||min==null)throw new Error("Forecast incomplete");summary.textContent=`Bordon · ${new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})} · Low ${Math.round(min)}°C`;rain.textContent=`${Math.round(chance)}%`;const tips=[];if(chance>30)tips.push("☔ I need an umbrella today!");if(min<5)tips.push("🧥 Wear a coat!");if(!tips.length)tips.push("Looking okay outside — no umbrella or extra-warm coat reminder today. 🤎");advice.textContent=tips.join("  ");}catch(e){summary.textContent="Bordon · Today’s forecast";rain.textContent="—%";advice.textContent="Weather couldn’t load just now. Try refreshing when you’re online.";}}
 
 function migrateLegacy(){let r=dayRecord(todayKey);if(data.intention&&!r.intention)r.intention=data.intention;if(Array.isArray(data.done)&&!r.done.length)r.done=[...data.done];if(data.reflection&&data.reflection.date&&!r.mood){r.mood=data.reflection.mood||"";r.sleep=data.reflection.sleep||"";r.gratitude=data.reflection.gratitude||"";r.notes=data.reflection.journal||""}if(data.waterDate===new Date().toDateString()&&Number(data.water)>r.water)r.water=Number(data.water);data.meals=data.meals.map(m=>({...m,date:m.date||todayKey}));save()}
 migrateLegacy();
 document.getElementById("homeIntention").value=dayRecord(todayKey).intention||"";
 document.getElementById("journalDate").value=todayKey;
-document.getElementById("planDate").value=todayKey;document.getElementById("weightDate").value=todayKey;renderGoals();renderWeights();renderPantry();renderMealIngredientChoices();renderHabits();renderJournal();renderCounts();renderMeals();renderPlans();renderShopping();renderGeneratedShopping();renderShoppingMealSummary();renderEvents();renderInspiration();renderPillTracker();loadBordonWeather();
+document.getElementById("planDate").value=todayKey;document.getElementById("weightDate").value=todayKey;document.getElementById("financeMonth").value=todayKey.slice(0,7);document.getElementById("incomeDate").value=todayKey;document.getElementById("expenseDate").value=todayKey;renderGoals();renderWeights();renderPantry();renderMealIngredientChoices();renderHabits();renderJournal();renderCounts();renderMeals();renderPlans();renderShopping();renderGeneratedShopping();renderShoppingMealSummary();renderEvents();renderInspiration();renderPillTracker();renderFinance();loadBordonWeather();
 </script>
 </body>
 </html>
