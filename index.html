@@ -9,11 +9,11 @@
 <title>LifeApp 🤎</title>
 <style>
 :root{--cream:#F7F4ED;--beige:#EAE3D7;--sand:#D8CCBC;--taupe:#A89582;--mocha:#756252;--brown:#55483E;--rose:#C9A6A0;--white:#FFFDF9;--green:#DCE2D5}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--brown);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{background:linear-gradient(135deg,#EAE3D7,#F7F1E9);padding:20px 18px 16px;text-align:center;border-bottom:1px solid var(--beige)}
-header h1{margin:0;font-family:Georgia,serif;font-size:35px;font-weight:500;letter-spacing:2px;color:var(--mocha)}
-header p{font-size:16px;letter-spacing:.2px;text-transform:none;color:var(--mocha);margin:0 0 4px}.header-subtitle{font-size:12px;color:var(--taupe);margin:0 0 5px}
-#today{font-size:12px;color:var(--mocha)}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--brown);font-family:"Calibri Light",Calibri,"Segoe UI Light",sans-serif;font-weight:300}
+header{background:linear-gradient(135deg,#EAE3D7,#F7F1E9);padding:17px 18px 14px;text-align:left;border-bottom:1px solid var(--beige)}
+header h1{margin:0;font-family:"Calibri Light",Calibri,"Segoe UI Light",sans-serif;font-size:25px;font-weight:300;letter-spacing:.2px;color:var(--mocha)}
+header p{font-size:13px;letter-spacing:.1px;color:var(--taupe);margin:5px 0 0;text-transform:none}
+#today{display:none}
 nav{display:flex;overflow-x:auto;background:var(--white);padding:11px 8px;gap:7px;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--beige)}
 nav button{border:0;border-radius:25px;padding:10px 13px;background:var(--cream);color:var(--mocha);white-space:nowrap;font-size:13px}
 nav button.active{background:var(--mocha);color:white}
@@ -39,17 +39,60 @@ button.soft{background:#F1EBE2;color:var(--mocha);border:1px solid var(--beige);
 .date-chip.selected{background:var(--mocha);color:white;border-color:var(--mocha)}
 .photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .photo-grid img{width:100%;height:155px;object-fit:cover;border-radius:12px;border:1px solid var(--beige)}
-.progress-track{height:10px;background:#eee7dd;border-radius:20px;overflow:hidden;margin:10px 0}.progress-fill{height:100%;background:linear-gradient(90deg,#b9a391,#d7b9ad);border-radius:20px;width:0;transition:width .3s}.weather-line{display:flex;align-items:center;justify-content:space-between;gap:12px}.weather-temp{font-family:Georgia,serif;font-size:34px;color:var(--mocha)}.todo-add{display:flex;gap:8px;align-items:center}.todo-add input{flex:1;min-width:0}.todo-add button{white-space:nowrap}.money{font-variant-numeric:tabular-nums}.finance-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}.finance-row .small{display:block;margin-top:3px}.goal-track{height:8px;background:#eee7dd;border-radius:20px;overflow:hidden;margin:8px 0}.goal-track span{display:block;height:100%;background:#b9c2ad;border-radius:20px}.inline-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.inline-fields input{min-width:0}a{color:var(--mocha);font-weight:600}footer{text-align:center;color:var(--taupe);font-size:12px;padding:28px}
+a{color:var(--mocha);font-weight:600}footer{text-align:center;color:var(--taupe);font-size:12px;padding:28px}
 @media(min-width:600px){main{padding:22px}.photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-.check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 14px}.check-item{display:flex;align-items:center;gap:8px;padding:9px 10px;background:#f7f3ee;border-radius:12px;font-size:14px}.check-item input{width:auto;margin:0;accent-color:#8d7668}.pantry-group{margin:14px 0}.pantry-group h4{margin:8px 0;color:#806c60;font-size:14px}.pantry-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.pantry-group h4{grid-column:1/-1}.add-row{display:flex;gap:8px;margin-top:14px}.add-row input{flex:1;min-width:0}.add-row .action{white-space:nowrap}
+.pill-dots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin:16px 0}.pill-dot{aspect-ratio:1;border:1px solid var(--sand);border-radius:50%;background:#FAF8F3;color:var(--mocha);font:300 13px "Calibri Light",Calibri,sans-serif;display:flex;align-items:center;justify-content:center;padding:0}.pill-dot.taken{background:var(--mocha);border-color:var(--mocha);color:white}.pill-dot:disabled{opacity:.4}.check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 14px}.check-item{display:flex;align-items:center;gap:8px;padding:9px 10px;background:#f7f3ee;border-radius:12px;font-size:14px}.check-item input{width:auto;margin:0;accent-color:#8d7668}.pantry-group{margin:14px 0}.pantry-group h4{margin:8px 0;color:#806c60;font-size:14px}.pantry-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.pantry-group h4{grid-column:1/-1}.add-row{display:flex;gap:8px;margin-top:14px}.add-row input{flex:1;min-width:0}.add-row .action{white-space:nowrap}
 
-/* Bloom typography: use Calibri Light throughout, with graceful fallbacks. */
-html, body, body * { font-family: "Calibri Light", Calibri, "Segoe UI", sans-serif !important; }
+/* White + soft pastel page palettes */
+:root{--cream:#FFFFFF;--beige:#F0EDF0;--sand:#DED8E2;--taupe:#827D89;--mocha:#746C7B;--brown:#514D58;--white:#FFFFFF;--green:#E5F1E8}
+body{background:#FFFFFF;color:#514D58}
+header{background:#FFFFFF;border-bottom:1px solid #F0EDF0}
+header h1{color:#746C7B}header p{color:#918B98}
+nav{background:#FFFFFF;border-bottom:1px solid #F0EDF0}
+nav button{background:#F8F7FA;color:#746C7B}
+nav button.active{background:#E9E1F4;color:#625675}
+main{background:#FFFFFF}
+section{--page:#F8F5FC;--accent:#DCCFEB;--ink:#71647F;background:var(--page);border-radius:22px;padding:10px;min-height:65vh}
+section h2,section h3{color:var(--ink)}
+section .card{background:#FFFFFF;border-color:var(--accent);box-shadow:0 3px 14px #6256750b}
+section .small{color:#898391}
+section .big{color:var(--ink)}
+section label{color:var(--ink)}
+section input,section textarea,section select{background:#FFFFFF;border-color:var(--accent);color:#514D58}
+section button.action{background:var(--accent);color:var(--ink)}
+section button.soft,section button.remove{background:color-mix(in srgb,var(--accent) 38%,white);border-color:var(--accent);color:var(--ink)}
+section .hero{background:linear-gradient(135deg,var(--accent),#FFFFFF)}
+section .quote{color:var(--ink)}
+section .date-chip{background:#FFFFFF;border-color:var(--accent);color:var(--ink)}
+section .date-chip.selected{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+section .pill-dot{background:#FFFFFF;border-color:var(--accent);color:var(--ink)}
+section .pill-dot.taken{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+section .check-item{background:color-mix(in srgb,var(--accent) 25%,white)}
+section .pantry-group h4{color:var(--ink)}
+section#home{--page:#FFF8FA;--accent:#F2D6E1;--ink:#986B80}
+section#journal{--page:#FAF7FF;--accent:#E3D8F5;--ink:#786895}
+section#goals{--page:#F5FBF6;--accent:#D5EBDD;--ink:#63856F}
+section#food{--page:#FFF8F2;--accent:#F5DDCB;--ink:#A4775B}
+section#shopping{--page:#FFFCF1;--accent:#F1E7B9;--ink:#91804C}
+section#calendar{--page:#F4F9FF;--accent:#D5E5F7;--ink:#6381A3}
+section#wellbeing{--page:#FFF6F8;--accent:#F3D6E1;--ink:#A66F86}
+section#horoscope{--page:#F8F6FF;--accent:#DDD8F4;--ink:#7770A0}
+section#health{--page:#F2FBFA;--accent:#CFEAE5;--ink:#5F8982}
+nav button[data-tab="home"].active{background:#F2D6E1;color:#986B80}
+nav button[data-tab="journal"].active{background:#E3D8F5;color:#786895}
+nav button[data-tab="goals"].active{background:#D5EBDD;color:#63856F}
+nav button[data-tab="food"].active{background:#F5DDCB;color:#A4775B}
+nav button[data-tab="shopping"].active{background:#F1E7B9;color:#91804C}
+nav button[data-tab="calendar"].active{background:#D5E5F7;color:#6381A3}
+nav button[data-tab="wellbeing"].active{background:#F3D6E1;color:#A66F86}
+nav button[data-tab="horoscope"].active{background:#DDD8F4;color:#7770A0}
+nav button[data-tab="health"].active{background:#CFEAE5;color:#5F8982}
+
 </style>
 </head>
 <body>
-<header><p id="homeGreeting">Good morning, Imy 🤎</p><div class="header-subtitle">Here’s your day. Take it one little step at a time. ✨</div><div id="today"></div></header>
+<header><h1 id="greeting">Good morning, Imy 🤎</h1><p>Here’s your day. Take it one little step at a time. ✨</p></header>
 <nav>
 <button class="active" data-tab="home">🏡 Home</button>
 <button data-tab="journal">📖 Journal</button>
@@ -60,17 +103,10 @@ html, body, body * { font-family: "Calibri Light", Calibri, "Segoe UI", sans-ser
 <button data-tab="wellbeing">🌸 Wellbeing</button>
 <button data-tab="horoscope">⭐ Leo</button>
 <button data-tab="health">🤍 Health</button>
-<button data-tab="finance">💷 Finance</button>
 </nav>
 <main>
 <section id="home" class="active">
-<div class="grid">
-<div class="card"><div class="small">🕰️ Your local time</div><div class="big" id="homeClock">--:--</div><div class="small" id="clockDate"></div></div>
-<div class="card"><div class="small">🌤️ Today's weather</div><div class="weather-line"><div><div class="weather-temp" id="weatherTemp">—°</div><div class="small" id="weatherText">Tap to check your local weather</div></div><div id="weatherEmoji" style="font-size:34px">🌤️</div></div><button class="soft" onclick="loadWeather()">↻ Refresh weather</button></div>
-</div>
-<div class="card"><h3>🌷 Monthly progress</h3><div class="finance-row"><span class="small" id="monthProgressText">Day 1 of 30</span><b id="monthProgressPercent">0%</b></div><div class="progress-track"><div class="progress-fill" id="monthProgressBar"></div></div><p class="small">A little reminder that every day is part of your bigger picture. 🤎</p></div>
-<div class="card"><h3>📝 My to-do list</h3><div id="todoList"></div><div class="todo-add"><input id="todoInput" placeholder="Add something to do..." onkeydown="if(event.key==='Enter')addTodo()"><button class="action" onclick="addTodo()">+ Add</button></div></div>
-<div class="card" onclick="goTab('finance')" style="cursor:pointer"><div class="finance-row"><div><h3>💷 My finances</h3><div class="small">Monthly budget · fixed costs · savings goals</div></div><div style="font-size:24px">›</div></div><div class="grid" style="margin-top:12px"><div><div class="small">Fixed costs</div><div class="big money" id="homeFixedTotal">£0</div></div><div><div class="small">Savings goals</div><div class="big" id="homeSavingsCount">0</div></div></div><button class="soft" onclick="event.stopPropagation();goTab('finance')">Open my budget →</button></div>
+<div class="card" id="weatherCard"><h3>🌦️ Bordon today</h3><div class="small" id="weatherSummary">Checking today’s forecast…</div><div class="big" id="rainChance">—%</div><div class="small" id="weatherAdvice">Loading your little weather reminder…</div></div>
 <h2>🌷 Your daily overview</h2>
 <div class="grid">
 <div class="card"><div class="small">💧 Water today</div><div class="big" id="homeWater">0</div><button class="action" onclick="bump('water',1)">+ Glass</button></div>
@@ -147,29 +183,21 @@ html, body, body * { font-family: "Calibri Light", Calibri, "Segoe UI", sans-ser
 </section>
 <section id="health">
 <h2>🤍 My health</h2>
-<div class="card"><h3>💊 My pill tracker</h3><p class="small">A simple 21-day pill course followed by a 7-day break. Your cycle starts on 28 December 2026.</p><div class="hero" style="margin:12px 0"><div class="small">TODAY'S CYCLE</div><div class="big" id="pillCycleStatus">Day 1 of 21</div><p id="pillCycleDetail">Your new pill course starts today 🤎</p><div class="progress-track"><div class="progress-fill" id="pillProgress" style="width:0%"></div></div><div class="small" id="pillNextDate"></div></div><div class="item"><label><input type="checkbox" id="pillTakenToday" onchange="setPillTaken(this.checked)"> I've taken today's pill</label><span class="small" id="pillTakenLabel">Not marked yet</span></div><p class="small" id="pillCycleDates"></p><p class="small">This is a personal reminder tracker, not medical guidance. Follow the instructions for your specific pill and any advice from your prescriber or pharmacist.</p></div>
+<div class="card"><h3>💊 My pill tracker</h3><p class="small">21 days taking your pill, followed by a 7-day break. Tap each circle when you’ve taken that day’s pill.</p><div class="small" id="pillCycleStatus"></div><div class="pill-dots" id="pillDots" aria-label="21-day pill tracker"></div><div class="small" id="pillNextDate"></div></div>
 <div class="hero"><h3>My weight journey 🤎</h3><p>A gentle place to record your fortnightly Sunday weigh-ins and look back over time. Progress, not perfection.</p></div>
 <div class="card"><h3>⚖️ Add a weigh-in</h3><label>Sunday weigh-in date</label><input type="date" id="weightDate"><label>Weight (kg)</label><input type="number" id="weightValue" min="0" step="0.1" placeholder="e.g. 72.5"><button class="action" onclick="addWeight()">Save weigh-in</button><p class="small">You can update an entry if you need to. Normal fluctuations are part of life.</p></div>
 <div class="card"><h3>📈 My progress</h3><div class="big" id="latestWeight">—</div><div class="small" id="weightChange">Your first weigh-in will appear here.</div><div id="weightHistory"></div></div>
-</section>
-
-<section id="finance">
-<h2>💷 My finances</h2>
-<div class="hero"><h3>A little more financial clarity 🤎</h3><p>Keep track of what comes in, what goes out and the savings you're working towards. Your figures stay saved on this device.</p></div>
-<div class="card"><h3>💰 Monthly budget overview</h3><label>Monthly take-home income (£)</label><input type="number" id="monthlyIncome" min="0" step="0.01" placeholder="e.g. 2500" onchange="saveBudgetSettings()"><div class="grid"><div><div class="small">Fixed costs per month</div><div class="big money" id="fixedTotal">£0.00</div></div><div><div class="small">Left after fixed costs</div><div class="big money" id="leftAfterFixed">£0.00</div></div></div><p class="small" id="budgetNote">Add your income and fixed costs to see your monthly picture.</p></div>
-<div class="card"><h3>🏡 Fixed monthly costs</h3><p class="small">Add regular bills and commitments such as mortgage/rent, council tax, utilities, subscriptions and insurance.</p><div id="fixedCostList"></div><label>Cost name</label><input id="fixedName" placeholder="e.g. Mortgage"><label>Monthly amount (£)</label><input id="fixedAmount" type="number" min="0" step="0.01" placeholder="e.g. 700"><button class="action" onclick="addFixedCost()">+ Add fixed cost</button></div>
-<div class="card"><h3>🌱 My savings goals</h3><p class="small">Give each goal a target and update how much you've saved so far.</p><div id="savingsList"></div><label>What are you saving for?</label><input id="savingName" placeholder="e.g. House deposit"><div class="inline-fields"><div><label>Target (£)</label><input id="savingTarget" type="number" min="0" step="0.01" placeholder="5000"></div><div><label>Saved so far (£)</label><input id="savingCurrent" type="number" min="0" step="0.01" placeholder="0"></div></div><button class="action" onclick="addSavingsGoal()">+ Add savings goal</button></div>
 </section>
 
 <footer>Made with love 🤎 · LifeApp ✨</footer>
 </main>
 
 <script>
-const defaults={weeklyGoals:{},weights:[],todos:[],fixedCosts:[],savingsGoals:[],monthlyIncome:0,habits:["💧 Drink water","🏃 Move my body","🤍 Take time for myself","📖 Read something","🌳 Get outside"],water:0,waterDate:"",meals:[],plans:[],shopping:[],events:[],done:[],intention:"",days:{}};
+const defaults={weeklyGoals:{},weights:[],pillStart:"2026-12-28",pillTaken:{},habits:["💧 Drink water","🏃 Move my body","🤍 Take time for myself","📖 Read something","🌳 Get outside"],water:0,waterDate:"",meals:[],plans:[],shopping:[],events:[],done:[],intention:"",days:{}};
 let data;
 try{data={...defaults,...JSON.parse(localStorage.getItem("lifeapp")||"{}")}}catch(e){data={...defaults}}
-data.days=data.days||{};data.todos=data.todos||[];data.fixedCosts=data.fixedCosts||[];data.savingsGoals=data.savingsGoals||[];
-data.pantryItems=data.pantryItems||[];data.weeklyGoals=data.weeklyGoals||{};data.weights=data.weights||[];data.pillCycle=data.pillCycle||{startDate:"2026-12-28",taken:{}};data.pillCycle.taken=data.pillCycle.taken||{};if(!data.pillCycle.initialized){data.pillCycle.taken["2026-12-28"]=true;data.pillCycle.initialized=true;}
+data.days=data.days||{};data.pillTaken=data.pillTaken||{};data.pillStart=data.pillStart||"2026-12-28";
+data.pantryItems=data.pantryItems||[];data.weeklyGoals=data.weeklyGoals||{};data.weights=data.weights||[];
 const pantryGroups={
   "🥛 Fridge & dairy":["Lactose-free milk","Cheese","Butter","Yoghurt","Cream","Eggs"],
   "🍗 Meat & protein":["Chicken","Beef mince","Beef steaks","Pork","Bacon","Sausages","Ham","Fish","Tuna","Tofu"],
@@ -187,27 +215,10 @@ function dayRecord(k){if(!data.days[k])data.days[k]={water:0,tea:0,steps:0,done:
 function save(){try{localStorage.setItem("lifeapp",JSON.stringify(data))}catch(e){alert("Your browser storage is nearly full. Please export a backup and remove a few large photos.")}}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function prettyDate(k){return new Date(k+"T12:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
-function goTab(id){document.querySelectorAll("nav button,main section").forEach(x=>x.classList.remove("active"));document.querySelector('nav button[data-tab="'+id+'"]').classList.add("active");document.getElementById(id).classList.add("active");if(id==="journal")renderJournal();if(id==="goals")renderGoals();if(id==="health"){renderWeights();renderPillTracker();}if(id==="finance")renderFinance()}
+function goTab(id){document.querySelectorAll("nav button,main section").forEach(x=>x.classList.remove("active"));document.querySelector('nav button[data-tab="'+id+'"]').classList.add("active");document.getElementById(id).classList.add("active");if(id==="journal")renderJournal();if(id==="goals")renderGoals();if(id==="health")renderWeights()}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>goTab(b.dataset.tab));
-document.getElementById("today").textContent=prettyDate(todayKey);
-
-function updateClock(){let now=new Date(),hour=now.getHours();document.getElementById("homeGreeting").textContent=(hour<12?"Good morning, Imy 🤎":hour<17?"Good afternoon, Imy 🤎":"Good evening, Imy 🤎");document.getElementById("homeClock").textContent=now.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});document.getElementById("clockDate").textContent=now.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}
-function renderMonthProgress(){let now=new Date(),days=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),pct=Math.round(now.getDate()/days*100);document.getElementById("monthProgressText").textContent=`Day ${now.getDate()} of ${days}`;document.getElementById("monthProgressPercent").textContent=pct+"%";document.getElementById("monthProgressBar").style.width=pct+"%"}
-function weatherDescription(code){if(code===0)return ["Clear sky","☀️"];if([1,2,3].includes(code))return ["Partly cloudy","⛅"];if([45,48].includes(code))return ["Foggy","🌫️"];if([51,53,55,56,57].includes(code))return ["Drizzle","🌦️"];if([61,63,65,66,67,80,81,82].includes(code))return ["Rain showers","🌧️"];if([71,73,75,77,85,86].includes(code))return ["Snow","❄️"];if([95,96,99].includes(code))return ["Thunderstorms","⛈️"];return ["Current conditions","🌤️"]}
-async function loadWeather(){let textEl=document.getElementById("weatherText");textEl.textContent="Finding your local weather…";if(!navigator.geolocation){textEl.textContent="Location isn't available in this browser.";return}navigator.geolocation.getCurrentPosition(async pos=>{try{let {latitude,longitude}=pos.coords;let response=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code&timezone=auto`);if(!response.ok)throw new Error("weather");let result=await response.json(),current=result.current,[description,emoji]=weatherDescription(current.weather_code);document.getElementById("weatherTemp").textContent=Math.round(current.temperature_2m)+"°";textEl.textContent=description;document.getElementById("weatherEmoji").textContent=emoji}catch(e){textEl.textContent="Couldn't load weather. Tap refresh to try again."}},()=>{textEl.textContent="Allow location access to see your local weather."},{enableHighAccuracy:false,timeout:10000,maximumAge:1800000})}
-function addTodo(){let input=document.getElementById("todoInput"),name=input.value.trim();if(!name)return;data.todos.push({id:Date.now(),name,done:false});input.value="";save();renderTodos()}
-function toggleTodo(id,done){let item=data.todos.find(x=>x.id===id);if(item)item.done=done;save();renderTodos()}
-function deleteTodo(id){data.todos=data.todos.filter(x=>x.id!==id);save();renderTodos()}
-function renderTodos(){let el=document.getElementById("todoList");el.innerHTML=data.todos.length?data.todos.map(t=>`<div class="item"><label><input type="checkbox" ${t.done?"checked":""} onchange="toggleTodo(${t.id},this.checked)"><span style="${t.done?"text-decoration:line-through;opacity:.55":""}">${esc(t.name)}</span></label><button class="remove" onclick="deleteTodo(${t.id})">×</button></div>`).join(""):`<p class="small">Nothing on your list yet. Add a little task above. 🤎</p>`}
-function money(v){return "£"+(Number(v)||0).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2})}
-function saveBudgetSettings(){data.monthlyIncome=Math.max(0,Number(document.getElementById("monthlyIncome").value)||0);save();renderFinance()}
-function addFixedCost(){let name=document.getElementById("fixedName").value.trim(),amount=Number(document.getElementById("fixedAmount").value);if(!name||!Number.isFinite(amount)||amount<0){alert("Please enter a cost name and a valid monthly amount.");return}data.fixedCosts.push({id:Date.now(),name,amount});document.getElementById("fixedName").value="";document.getElementById("fixedAmount").value="";save();renderFinance()}
-function deleteFixedCost(id){data.fixedCosts=data.fixedCosts.filter(x=>x.id!==id);save();renderFinance()}
-function addSavingsGoal(){let name=document.getElementById("savingName").value.trim(),target=Number(document.getElementById("savingTarget").value),current=Number(document.getElementById("savingCurrent").value)||0;if(!name||!Number.isFinite(target)||target<=0||current<0){alert("Please enter a goal name and a target above £0.");return}data.savingsGoals.push({id:Date.now(),name,target,current});["savingName","savingTarget","savingCurrent"].forEach(id=>document.getElementById(id).value="");save();renderFinance()}
-function updateSavings(id,value){let goal=data.savingsGoals.find(x=>x.id===id);if(goal){goal.current=Math.max(0,Number(value)||0);save();renderFinance()}}
-function deleteSavingsGoal(id){data.savingsGoals=data.savingsGoals.filter(x=>x.id!==id);save();renderFinance()}
-function renderFinance(){let income=Number(data.monthlyIncome)||0,total=data.fixedCosts.reduce((a,x)=>a+(Number(x.amount)||0),0),left=income-total;let fixedHtml=data.fixedCosts.length?data.fixedCosts.map(x=>`<div class="item"><span><b>${esc(x.name)}</b><span class="small">Monthly</span></span><span class="money"><b>${money(x.amount)}</b> <button class="remove" onclick="deleteFixedCost(${x.id})">×</button></span></div>`).join(""):`<p class="small">No fixed costs added yet.</p>`;document.getElementById("fixedCostList").innerHTML=fixedHtml;document.getElementById("fixedTotal").textContent=money(total);document.getElementById("leftAfterFixed").textContent=money(left);document.getElementById("budgetNote").textContent=income?`Your fixed costs use ${Math.round(total/income*100)}% of your monthly income.`:"Add your monthly take-home income to see what's left after fixed costs.";document.getElementById("monthlyIncome").value=data.monthlyIncome||"";let savingsHtml=data.savingsGoals.length?data.savingsGoals.map(g=>{let pct=Math.min(100,Math.round((Number(g.current)||0)/(Number(g.target)||1)*100));return `<div class="card" style="background:#faf8f3;margin:10px 0"><div class="finance-row"><b>${esc(g.name)}</b><button class="remove" onclick="deleteSavingsGoal(${g.id})">×</button></div><div class="finance-row"><span class="small">${money(g.current)} saved</span><span class="small">Target ${money(g.target)}</span></div><div class="goal-track"><span style="width:${pct}%"></span></div><div class="small">${pct}% of your goal</div><label>Update amount saved (£)</label><input type="number" min="0" step="0.01" value="${Number(g.current)||0}" onchange="updateSavings(${g.id},this.value)"></div>`}).join(""):`<p class="small">Your savings goals will appear here when you add one.</p>`;document.getElementById("savingsList").innerHTML=savingsHtml;document.getElementById("homeFixedTotal").textContent=money(total);document.getElementById("homeSavingsCount").textContent=data.savingsGoals.length}
-
+function renderGreeting(){const h=new Date().getHours();document.getElementById("greeting").textContent=(h<12?"Good morning":h<17?"Good afternoon":"Good evening")+", Imy 🤎";}
+renderGreeting();
 function mondayKey(date=new Date()){let d=new Date(date.getFullYear(),date.getMonth(),date.getDate());let day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return keyFor(d)}
 function weekGoal(){let k=mondayKey();if(!data.weeklyGoals[k])data.weeklyGoals[k]={gym:0,run:false,pages:0};return data.weeklyGoals[k]}
 function addGymSession(){let g=weekGoal();g.gym=(g.gym||0)+1;save();renderGoals()}
@@ -217,10 +228,6 @@ function addReadingPages(){let n=Math.max(0,parseInt(document.getElementById("pa
 function setBellsWalk(date,v){let r=dayRecord(date);r.walkBells=v;save();renderGoals()}
 function setDailySteps(date,value){let n=Math.max(0,parseInt(value,10)||0);dayRecord(date).steps=n;save();renderGoals()}
 function renderGoals(){let g=weekGoal();document.getElementById("gymProgress").textContent=Math.min(g.gym||0,3)+" / 3";document.getElementById("runGoal").checked=!!g.run;document.getElementById("readingProgress").textContent=(g.pages||0)+" / 10";let html="";let today=new Date();let monday=new Date(today);monday.setDate(today.getDate()-((today.getDay()+6)%7));for(let i=0;i<7;i++){let d=new Date(monday);d.setDate(monday.getDate()+i);let k=keyFor(d);let future=d>new Date(today.getFullYear(),today.getMonth(),today.getDate());html+=`<div class="item"><label><input type="checkbox" ${dayRecord(k).walkBells?"checked":""} ${future?"disabled":""} onchange="setBellsWalk('${k}',this.checked)"> ${d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric"})}</label><span class="small">${dayRecord(k).walkBells?"Walk done 🐾":""}</span></div>`}document.getElementById("bellsWeek").innerHTML=html;let count=Array.from({length:7},(_,i)=>{let d=new Date(monday);d.setDate(monday.getDate()+i);return dayRecord(keyFor(d)).walkBells?1:0}).reduce((a,b)=>a+b,0);document.getElementById("bellsProgress").textContent=count+" / 7 walks logged this week";let stepHtml="",stepDays=0;for(let i=0;i<7;i++){let d=new Date(monday);d.setDate(monday.getDate()+i);let k=keyFor(d),rec=dayRecord(k),future=d>new Date(today.getFullYear(),today.getMonth(),today.getDate());if((rec.steps||0)>=6000)stepDays++;stepHtml+=`<div class="item"><label>${d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric"})}<input type="number" min="0" step="1" inputmode="numeric" placeholder="Steps" value="${rec.steps||""}" ${future?"disabled":""} onchange="setDailySteps('${k}',this.value)" style="width:105px;margin-left:8px"></label><span class="small">${(rec.steps||0)>=6000?"Goal reached 🎉":(rec.steps||0)>0?"Keep going":""}</span></div>`}document.getElementById("stepsWeek").innerHTML=stepHtml;document.getElementById("stepsProgress").textContent=stepDays+" / 7 days reached 6,000 steps"}
-function dateFromKey(k){return new Date(k+"T12:00:00")}
-function shiftDate(date,days){let d=dateFromKey(keyFor(date));d.setDate(d.getDate()+days);return keyFor(d)}
-function setPillTaken(v){data.pillCycle.taken[todayKey]=!!v;save();renderPillTracker()}
-function renderPillTracker(){let start=dateFromKey(data.pillCycle.startDate||"2026-12-28"),today=dateFromKey(todayKey),diff=Math.floor((today-start)/86400000);let status=document.getElementById("pillCycleStatus");if(!status)return;let phase=((diff%28)+28)%28,cycle=Math.floor(diff/28),taken=!!data.pillCycle.taken[todayKey];let courseStart=new Date(start);courseStart.setDate(courseStart.getDate()+cycle*28);let breakStart=new Date(courseStart);breakStart.setDate(breakStart.getDate()+21);let nextStart=new Date(courseStart);nextStart.setDate(nextStart.getDate()+28);let detail="",next="",progress=0;if(diff<0){status.textContent="Not started yet";detail="Your first day is "+prettyDate(keyFor(start))+".";next="Starts " + prettyDate(keyFor(start));}else if(phase<21){status.textContent="Day "+(phase+1)+" of 21";detail="Pill course · "+(taken?"Today's pill marked as taken 💗":"Remember to mark today's pill when you've taken it.");next="7-day break begins " + prettyDate(keyFor(breakStart));progress=Math.round((phase+1)/21*100);}else{status.textContent="Break · Day "+(phase-20)+" of 7";detail="Scheduled break week 🤍";next="Next 21-day course starts " + prettyDate(keyFor(nextStart));progress=100;}document.getElementById("pillCycleDetail").textContent=detail;document.getElementById("pillProgress").style.width=progress+"%";document.getElementById("pillNextDate").textContent=next;let check=document.getElementById("pillTakenToday"),label=document.getElementById("pillTakenLabel");check.checked=taken;check.disabled=diff<0||phase>=21;label.textContent=check.disabled?(phase>=21&&diff>=0?"Break week":"Not started"):(taken?"Taken today ✓":"Not marked yet");document.getElementById("pillCycleDates").textContent="Current course: "+prettyDate(keyFor(courseStart))+" – "+prettyDate(shiftDate(courseStart,20))+" · Break: "+prettyDate(keyFor(breakStart))+" – "+prettyDate(shiftDate(breakStart,6))+"."}
 function addWeight(){let date=document.getElementById("weightDate").value||todayKey;let value=parseFloat(document.getElementById("weightValue").value);if(!Number.isFinite(value)||value<=0){alert("Please enter your weight in kg.");return}if(new Date(date+"T12:00:00").getDay()!==0){alert("Choose a Sunday for your fortnightly weigh-in 🤎");return}let existing=data.weights.find(x=>x.date===date);if(existing)existing.value=value;else data.weights.push({date,value});data.weights.sort((a,b)=>a.date.localeCompare(b.date));document.getElementById("weightValue").value="";save();renderWeights()}
 function renderWeights(){let date=document.getElementById("weightDate");if(date&&!date.value)date.value=todayKey;let list=[...data.weights].sort((a,b)=>a.date.localeCompare(b.date));let latest=list[list.length-1];document.getElementById("latestWeight").textContent=latest?latest.value.toFixed(1)+" kg":"—";let change="Your first weigh-in will appear here.";if(list.length>1){let diff=latest.value-list[list.length-2].value;change=(diff>0?"+":"")+diff.toFixed(1)+" kg since your previous weigh-in"}document.getElementById("weightChange").textContent=change;document.getElementById("weightHistory").innerHTML=list.length?list.slice().reverse().map((x,i)=>`<div class="item"><span><b>${prettyDate(x.date)}</b><br><span class="small">${x.value.toFixed(1)} kg</span></span><button class="remove" onclick="deleteWeight('${x.date}')">×</button></div>`).join(""):`<p class="small">Your Sunday weigh-ins will build up here.</p>`}
 function deleteWeight(date){data.weights=data.weights.filter(x=>x.date!==date);save();renderWeights()}
@@ -296,11 +303,18 @@ const quotes=[
 ];
 function dayIndex(arr){let d=new Date(todayKey+"T12:00:00");let start=new Date(d.getFullYear(),0,0);return Math.floor((d-start)/86400000)%arr.length}
 function renderInspiration(){let t=talks[dayIndex(talks)],q=quotes[dayIndex(quotes)];document.getElementById("tedTitle").textContent=t[0];document.getElementById("tedDescription").textContent=t[1];document.getElementById("tedLink").href=t[2];document.getElementById("dailyQuote").textContent=q[0];document.getElementById("quoteAuthor").textContent="— "+q[1]}
+
+function pillDate(day){const d=new Date(data.pillStart+"T12:00:00");d.setDate(d.getDate()+day);return d}
+function pillKey(day){return keyFor(pillDate(day))}
+function togglePill(day){const k=pillKey(day);data.pillTaken[k]=!data.pillTaken[k];save();renderPillTracker()}
+function renderPillTracker(){const start=new Date(data.pillStart+"T12:00:00"),today=new Date(todayKey+"T12:00:00"),elapsed=Math.floor((today-start)/86400000);const cycleDay=((elapsed%28)+28)%28;const taking=cycleDay<21;const status=document.getElementById("pillCycleStatus");if(!status)return;status.textContent=taking?`Taking phase · Day ${cycleDay+1} of 21`:`Break · Day ${cycleDay-20} of 7`;document.getElementById("pillDots").innerHTML=Array.from({length:21},(_,i)=>{const k=pillKey(Math.floor(elapsed/28)*28+i);const checked=!!data.pillTaken[k];const pastOrToday=new Date(k+"T12:00:00")<=today;return `<button class="pill-dot ${checked?"taken":""}" ${pastOrToday?"":"disabled"} onclick="togglePill(${Math.floor(elapsed/28)*28+i})" aria-label="Day ${i+1} ${checked?"taken":"not marked"}">${checked?"✓":i+1}</button>`}).join("");const next=pillDate(Math.floor(elapsed/28)*28+(taking?21:28));document.getElementById("pillNextDate").textContent=taking?`Your 7-day break begins ${next.toLocaleDateString("en-GB",{day:"numeric",month:"long"})}.`:`Your next 21-day course begins ${next.toLocaleDateString("en-GB",{day:"numeric",month:"long"})}.`;}
+async function loadBordonWeather(){const summary=document.getElementById("weatherSummary"),rain=document.getElementById("rainChance"),advice=document.getElementById("weatherAdvice");try{const url="https://api.open-meteo.com/v1/forecast?latitude=51.11&longitude=-0.86&daily=precipitation_probability_max,temperature_2m_min&forecast_days=1&timezone=Europe%2FLondon";const res=await fetch(url);if(!res.ok)throw new Error("Weather unavailable");const w=await res.json();const chance=w.daily.precipitation_probability_max?.[0],min=w.daily.temperature_2m_min?.[0];if(chance==null||min==null)throw new Error("Forecast incomplete");summary.textContent=`Bordon · ${new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})} · Low ${Math.round(min)}°C`;rain.textContent=`${Math.round(chance)}%`;const tips=[];if(chance>30)tips.push("☔ I need an umbrella today!");if(min<5)tips.push("🧥 Wear a coat!");if(!tips.length)tips.push("Looking okay outside — no umbrella or extra-warm coat reminder today. 🤎");advice.textContent=tips.join("  ");}catch(e){summary.textContent="Bordon · Today’s forecast";rain.textContent="—%";advice.textContent="Weather couldn’t load just now. Try refreshing when you’re online.";}}
+
 function migrateLegacy(){let r=dayRecord(todayKey);if(data.intention&&!r.intention)r.intention=data.intention;if(Array.isArray(data.done)&&!r.done.length)r.done=[...data.done];if(data.reflection&&data.reflection.date&&!r.mood){r.mood=data.reflection.mood||"";r.sleep=data.reflection.sleep||"";r.gratitude=data.reflection.gratitude||"";r.notes=data.reflection.journal||""}if(data.waterDate===new Date().toDateString()&&Number(data.water)>r.water)r.water=Number(data.water);data.meals=data.meals.map(m=>({...m,date:m.date||todayKey}));save()}
 migrateLegacy();
 document.getElementById("homeIntention").value=dayRecord(todayKey).intention||"";
 document.getElementById("journalDate").value=todayKey;
-document.getElementById("planDate").value=todayKey;document.getElementById("weightDate").value=todayKey;renderGoals();renderWeights();renderPillTracker();renderPantry();renderMealIngredientChoices();renderHabits();renderJournal();renderCounts();renderMeals();renderPlans();renderShopping();renderGeneratedShopping();renderShoppingMealSummary();renderEvents();renderInspiration();renderTodos();renderFinance();renderMonthProgress();updateClock();setInterval(updateClock,30000);loadWeather();
+document.getElementById("planDate").value=todayKey;document.getElementById("weightDate").value=todayKey;renderGoals();renderWeights();renderPantry();renderMealIngredientChoices();renderHabits();renderJournal();renderCounts();renderMeals();renderPlans();renderShopping();renderGeneratedShopping();renderShoppingMealSummary();renderEvents();renderInspiration();renderPillTracker();loadBordonWeather();
 </script>
 </body>
 </html>
